@@ -1,9 +1,17 @@
 import telebot
 
-bot=telebot.TeleBot('8961499768:AAEkCUPcwy-Qhw6czq1fXW_OB0AkBYGEcN0')
+bot = telebot.TeleBot('‌Bot token')
 
-@bot.message_handler(commands=['Hello','help'])
+@bot.message_handler(commands=['start'])
 def send_welcome(message):
-        bot.send_message(message.chat.id,'Welcome to the Sales bot')
-
+    markup=telebot.types.ReplyKeyboardMarkup(resize_keyboard=True,input_field_placeholder='گزینه مورد نظر را انتخاب کنید.')
+    markup.add('خرید محصول','راهنما','گپ با ادمین','تماس با ما')
+    bot.reply_to(
+            message,
+            'سلام به ربات ساز فروشگاهی خوش آمدید.',
+            reply_markup=markup
+        )
+@bot.message_handler(func=lambda message:message.text=='خرید محصول')
+def Buy(message):
+    bot.reply_to(message,'این ربات فعلا برای تست میباشد .')
 bot.infinity_polling()
